@@ -46,6 +46,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Soenneker.Zelos.Database" Version="11.0.890" />
+      <PackageReference Include="Soenneker.Zelos.Database" Version="11.0.891" />
     </ItemGroup>
 </Project>
