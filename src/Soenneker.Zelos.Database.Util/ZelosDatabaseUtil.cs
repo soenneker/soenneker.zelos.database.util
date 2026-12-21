@@ -17,7 +17,7 @@ public sealed class ZelosDatabaseUtil : IZelosDatabaseUtil
     private readonly IFileUtil _fileUtil;
     private readonly IMemoryStreamUtil _memoryStreamUtil;
     private readonly ILogger<ZelosDatabaseUtil> _logger;
-    private readonly SingletonDictionary<ZelosDatabase> _databases;
+    private readonly SingletonDictionary<IZelosDatabase> _databases;
 
     public ZelosDatabaseUtil(IFileUtil fileUtil, IMemoryStreamUtil memoryStreamUtil, ILogger<ZelosDatabaseUtil> logger)
     {
@@ -25,10 +25,10 @@ public sealed class ZelosDatabaseUtil : IZelosDatabaseUtil
         _memoryStreamUtil = memoryStreamUtil;
         _logger = logger;
 
-        _databases = new SingletonDictionary<ZelosDatabase>(CreateDatabase);
+        _databases = new SingletonDictionary<IZelosDatabase>(CreateDatabase);
     }
 
-    private ZelosDatabase CreateDatabase(string id)
+    private IZelosDatabase CreateDatabase(string id)
     {
         if (id.IsNullOrEmpty())
             throw new ArgumentException("A file path is required");
@@ -36,9 +36,9 @@ public sealed class ZelosDatabaseUtil : IZelosDatabaseUtil
         return new ZelosDatabase(id, _fileUtil, _memoryStreamUtil, _logger);
     }
 
-    public async ValueTask<IZelosDatabase> Get(string filePath, CancellationToken cancellationToken = default)
+    public ValueTask<IZelosDatabase> Get(string filePath, CancellationToken cancellationToken = default)
     {
-        return await _databases.Get(filePath, cancellationToken);
+        return _databases.Get(filePath, cancellationToken);
     }
 
     /// <summary>
